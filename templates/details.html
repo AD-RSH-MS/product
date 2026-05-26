@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</title>
+    <link rel="stylesheet" href="{% static 'css/details.css' %}">
+</head>
+<body>
+
+    <div class="product-container">
+
+        <div class="product-image">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        </div>
+
+        <div class="product-details">
+
+            <h1>{{ product.name }}</h1>
+
+            <h2>₹ {{ product.price }}</h2>
+
+            <p>
+                Available Quantity :
+                <strong>{{ product.quantity }}</strong>
+            </p>
+
+            <a href="{% url 'delete' product.id %}"><button>delete</button></a>
+            <a href="{% url 'update' product.id %}"><button>update</button></a>
+
+
+        </div>
+
+    </div>
+
+</body>
+</html>

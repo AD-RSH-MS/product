@@ -1,0 +1,54 @@
+<!-- update_product.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Product</title>
+    <link rel="stylesheet" href="{% static 'css/update.css' %}">
+
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>Update Product</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="product-image">
+                <img src="{{ product.image.url }}" alt="Product Image">
+            </div>
+
+            <div class="input-box">
+                <label>Product Name</label>
+                <input type="text" name="name" value="{{ product.name }}">
+            </div>
+
+            <div class="input-box">
+                <label>Price</label>
+                <input type="number" name="price" value="{{ product.price }}">
+            </div>
+
+            <div class="input-box">
+                <label>Quantity</label>
+                <input type="number" name="quantity" value="{{ product.quantity }}">
+            </div>
+
+            <div class="input-box">
+                <label>Update Image</label>
+                <input type="file" name="image">
+            </div>
+
+            <button type="submit" class="btn">Update Product</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
